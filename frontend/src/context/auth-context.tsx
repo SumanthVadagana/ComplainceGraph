@@ -43,6 +43,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   // On mount, restore session or start Firebase listener
   useEffect(() => {
     const hasFirebase = !!process.env.NEXT_PUBLIC_FIREBASE_API_KEY
+    console.log("[Auth] Firebase Active Status:", hasFirebase, "API_KEY:", process.env.NEXT_PUBLIC_FIREBASE_API_KEY ? "CONFIGURED" : "MISSING")
 
     if (!hasFirebase) {
       // Local Auth Flow fallback
