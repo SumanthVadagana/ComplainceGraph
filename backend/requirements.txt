@@ -1,0 +1,38 @@
+fastapi>=0.110.0,<0.112.0
+uvicorn[standard]>=0.28.0,<0.30.0
+pydantic>=2.6.0,<3.0.0
+pydantic-settings>=2.2.0,<3.0.0
+python-dotenv>=1.0.1,<2.0.0
+httpx>=0.27.0,<0.28.0
+
+# Auth & Security
+pyjwt>=2.8.0,<3.0.0
+bcrypt>=4.1.2
+passlib[bcrypt]>=1.7.4
+
+# File Handling
+python-multipart>=0.0.9
+aiofiles>=23.2.1
+
+# Document Parsing
+PyMuPDF>=1.24.0           # PDF extraction (fitz)
+pdfplumber>=0.11.0        # PDF table extraction fallback
+pandas>=2.2.0             # CSV / Excel
+openpyxl>=3.1.2           # Excel support for pandas
+python-docx>=1.1.0        # DOCX support
+
+# Audio Transcription
+openai-whisper>=20231117  # Local Whisper model
+
+# LLM & Embeddings
+openai>=1.30.0
+
+# Vector Database
+qdrant-client>=1.9.0
+
+# Graph Database
+neo4j>=5.18.0,<6.0.0
+
+# Utilities
+networkx>=3.2.1,<4.0.0
+tenacity>=8.3.0           # Retry logic for external calls

@@ -1,0 +1,219 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* ── Light Mode: Crisp White + Crimson/Rose Accent ─────────────────── */
+    --background: 0 0% 98.5%;
+    --foreground: 240 10% 6%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 6%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 6%;
+
+    --primary: 346 84% 46%;          /* Crimson #E11D48 */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 292 78% 56%;        /* Fuchsia */
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 240 5% 94%;
+    --muted-foreground: 240 4% 48%;
+
+    --accent: 346 70% 96%;
+    --accent-foreground: 346 84% 46%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 240 5% 88%;
+    --input: 240 5% 88%;
+    --ring: 346 84% 46%;
+    --radius: 0.9rem;
+  }
+
+  .dark {
+    /* ── Dark Mode: True Black + Electric Pink/Fuchsia Accent ──────────── */
+    --background: 0 0% 2%;
+    --foreground: 0 0% 97%;
+
+    --card: 0 0% 4%;
+    --card-foreground: 0 0% 97%;
+
+    --popover: 0 0% 5%;
+    --popover-foreground: 0 0% 97%;
+
+    --primary: 328 78% 58%;          /* Hot Pink */
+    --primary-foreground: 0 0% 0%;
+
+    --secondary: 292 82% 62%;        /* Fuchsia */
+    --secondary-foreground: 0 0% 0%;
+
+    --muted: 0 0% 10%;
+    --muted-foreground: 240 5% 62%;
+
+    --accent: 328 38% 13%;
+    --accent-foreground: 0 0% 97%;
+
+    --destructive: 0 63% 28%;
+    --destructive-foreground: 0 0% 97%;
+
+    --border: 0 0% 14%;
+    --input: 0 0% 14%;
+    --ring: 328 78% 58%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border box-border;
+  }
+
+  html {
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11", "ss01";
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    @apply transition-colors duration-300;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    selection-color: white;
+  }
+
+  ::selection {
+    @apply bg-rose-500/30 text-rose-900 dark:bg-pink-500/30 dark:text-pink-100;
+  }
+
+  code, kbd, samp, pre {
+    font-family: "JetBrains Mono", "Fira Code", "Cascadia Code", monospace;
+    font-feature-settings: "liga" 1, "calt" 1;
+  }
+}
+
+/* ── Custom Scrollbar ──────────────────────────────────────────────────────── */
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(209 213 219 / 0.5) transparent;
+}
+.custom-scrollbar::-webkit-scrollbar { width: 4px; height: 4px; }
+.custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: rgb(209 213 219 / 0.5);
+  border-radius: 99px;
+}
+.dark .custom-scrollbar {
+  scrollbar-color: rgb(63 63 70 / 0.8) transparent;
+}
+.dark .custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: rgb(63 63 70 / 0.8);
+}
+
+/* ── Glass Morphism Utilities ──────────────────────────────────────────────── */
+.glass-panel {
+  @apply bg-white/85 dark:bg-zinc-950/85 backdrop-blur-2xl border border-white/50 dark:border-white/[0.06];
+  box-shadow: 0 4px 32px -4px rgba(0,0,0,0.08), 0 0 0 1px rgba(0,0,0,0.04);
+}
+.dark .glass-panel {
+  box-shadow: 0 4px 32px -4px rgba(0,0,0,0.4), 0 0 0 1px rgba(255,255,255,0.04);
+}
+
+.glass-card {
+  @apply bg-white/90 dark:bg-zinc-900/90 backdrop-blur-xl;
+  border: 1px solid rgba(255,255,255,0.6);
+  box-shadow: 0 2px 16px -2px rgba(0,0,0,0.06);
+}
+.dark .glass-card {
+  border: 1px solid rgba(255,255,255,0.05);
+  box-shadow: 0 2px 16px -2px rgba(0,0,0,0.3);
+}
+
+/* ── Glow Effects ──────────────────────────────────────────────────────────── */
+.glow-rose   { box-shadow: 0 0 20px -4px rgba(225, 29, 72, 0.4); }
+.glow-pink   { box-shadow: 0 0 20px -4px rgba(236, 72, 153, 0.45); }
+.glow-fuchsia{ box-shadow: 0 0 20px -4px rgba(217, 70, 239, 0.4); }
+.glow-emerald{ box-shadow: 0 0 20px -4px rgba(16, 185, 129, 0.4); }
+
+.text-glow-pink    { text-shadow: 0 0 16px rgba(236, 72, 153, 0.55); }
+.text-glow-rose    { text-shadow: 0 0 16px rgba(225, 29, 72, 0.55); }
+.text-glow-fuchsia { text-shadow: 0 0 16px rgba(217, 70, 239, 0.55); }
+
+/* ── Grid Background Overlay ───────────────────────────────────────────────── */
+.command-grid-bg {
+  background-size: 40px 40px;
+  background-image:
+    linear-gradient(to right, rgba(0,0,0,0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0,0,0,0.03) 1px, transparent 1px);
+}
+.dark .command-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(236,72,153,0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(236,72,153,0.04) 1px, transparent 1px);
+}
+
+/* ── Gradient Text ─────────────────────────────────────────────────────────── */
+.gradient-text-brand {
+  @apply bg-clip-text text-transparent bg-gradient-to-r;
+  background-image: linear-gradient(135deg, #e11d48 0%, #ec4899 40%, #a855f7 100%);
+}
+.dark .gradient-text-brand {
+  background-image: linear-gradient(135deg, #f43f5e 0%, #ec4899 40%, #d946ef 100%);
+}
+
+/* ── Skeleton / Loading Pulse ──────────────────────────────────────────────── */
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    hsl(var(--muted)) 25%,
+    hsl(var(--muted) / 0.5) 50%,
+    hsl(var(--muted)) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+  border-radius: 0.5rem;
+}
+
+/* ── Bento Card Hover ──────────────────────────────────────────────────────── */
+.bento-card {
+  @apply relative rounded-2xl border border-border bg-white dark:bg-zinc-950/80 transition-all duration-200;
+}
+.bento-card:hover {
+  box-shadow: 0 8px 32px -8px rgba(236, 72, 153, 0.12), 0 0 0 1px rgba(236, 72, 153, 0.08);
+  transform: translateY(-1px);
+}
+.dark .bento-card:hover {
+  box-shadow: 0 8px 32px -8px rgba(236, 72, 153, 0.2), 0 0 0 1px rgba(236, 72, 153, 0.1);
+}
+
+/* ── Badge Pulse Animation ─────────────────────────────────────────────────── */
+@keyframes badge-pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.6; }
+}
+.badge-live { animation: badge-pulse 2s ease-in-out infinite; }
+
+/* ── Toast / Alert Variants ────────────────────────────────────────────────── */
+.toast-error   { @apply bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-500/30 text-rose-700 dark:text-rose-300; }
+.toast-success { @apply bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-500/30 text-emerald-700 dark:text-emerald-300; }
+.toast-info    { @apply bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-500/30 text-sky-700 dark:text-sky-300; }
+.toast-warning { @apply bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-500/30 text-amber-700 dark:text-amber-300; }
+
+/* ── Responsive Padding Utilities ──────────────────────────────────────────── */
+.page-padding { @apply p-4 sm:p-6 lg:p-8; }
+
+/* ── Focus Ring ────────────────────────────────────────────────────────────── */
+.focus-brand:focus-visible {
+  @apply outline-none ring-2 ring-rose-500 dark:ring-pink-500 ring-offset-2 ring-offset-background;
+}

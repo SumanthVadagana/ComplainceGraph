@@ -1,0 +1,6 @@
+
+    GDPR Article 5 Data Protection & Retention Policy
+    All customer PII data stored in the User Audit Log Database must be encrypted using AES-256 encryption.
+    Data Protection Officer must audit access logs every 90 days.
+    Compliance Officers are responsible for enforcing Data Retention Policy v2.1.
+    

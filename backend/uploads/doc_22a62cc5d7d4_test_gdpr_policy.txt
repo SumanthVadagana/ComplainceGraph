@@ -1,0 +1,6 @@
+
+    GDPR Article 5 & Retention Standard (Doc ID: POL-2024-GDPR)
+    Customer audit logs containing PII must be retained for exactly 365 days.
+    All log files must be stored in the User Audit Log Database and encrypted with AES-256 encryption.
+    The Data Protection Officer is responsible for performing quarterly compliance audits.
+    
