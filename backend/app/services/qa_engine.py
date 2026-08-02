@@ -122,14 +122,14 @@ class QAEngine:
         """
         Generates an answer using LLM or structured evidence fallback generator.
         """
-        if self.api_key and citations:
+        has_keys = (
+            settings.OPENAI_API_KEY or
+            settings.GEMINI_API_KEY_1 or
+            settings.GEMINI_API_KEY_2 or
+            settings.GEMINI_API_KEY_3
+        )
+        if has_keys and citations:
             try:
-                import openai
-                client = openai.OpenAI(
-                    api_key=self.api_key,
-                    base_url=settings.OPENAI_BASE_URL or None
-                )
-
                 context_blocks = []
                 for c in citations[:4]:
                     context_blocks.append(f"[{c.filename} | {c.page_or_source}]: {c.snippet}")
@@ -155,14 +155,19 @@ class QAEngine:
 
                 user_prompt += "Answer: "
 
-                resp = client.chat.completions.create(
-                    model=self.model,
-                    messages=[
-                        {"role": "system", "content": system_prompt},
-                        {"role": "user", "content": user_prompt}
-                    ],
-                    temperature=0.0
-                )
+                from app.services.llm_service import call_gemini_with_fallback
+
+                def _call_completions(client):
+                    return client.chat.completions.create(
+                        model=self.model,
+                        messages=[
+                            {"role": "system", "content": system_prompt},
+                            {"role": "user", "content": user_prompt}
+                        ],
+                        temperature=0.0
+                    )
+
+                resp = call_gemini_with_fallback(_call_completions)
 
                 ans = resp.choices[0].message.content or ""
                 # Evaluate a confidence score based on citations matching

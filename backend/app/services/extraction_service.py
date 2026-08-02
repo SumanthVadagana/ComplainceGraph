@@ -45,7 +45,13 @@ class ExtractionService:
         )
 
     def _extract_from_single_chunk(self, chunk: DocumentChunk) -> ExtractionResult:
-        if self.api_key:
+        has_keys = (
+            settings.OPENAI_API_KEY or
+            settings.GEMINI_API_KEY_1 or
+            settings.GEMINI_API_KEY_2 or
+            settings.GEMINI_API_KEY_3
+        )
+        if has_keys:
             try:
                 return self._extract_via_openai(chunk)
             except Exception as e:
@@ -54,13 +60,6 @@ class ExtractionService:
         return self._extract_via_heuristic(chunk)
 
     def _extract_via_openai(self, chunk: DocumentChunk) -> ExtractionResult:
-        import openai
-
-        client = openai.OpenAI(
-            api_key=self.api_key,
-            base_url=settings.OPENAI_BASE_URL or None
-        )
-
         prompt = f"""
 Analyze the following compliance document text chunk and extract structured Entities, Relationships, and Evidence.
 
@@ -92,16 +91,20 @@ Return ONLY a JSON object with this exact structure:
 TEXT CHUNK:
 {chunk.text}
 """
-        response = client.chat.completions.create(
-            model=self.model,
-            messages=[
-                {"role": "system", "content": "You are an expert Compliance & Regulatory Knowledge Graph AI extractor."},
-                {"role": "user", "content": prompt}
-            ],
-            response_format={"type": "json_object"},
-            temperature=0.1,
-        )
+        from app.services.llm_service import call_gemini_with_fallback
 
+        def _call_completions(client):
+            return client.chat.completions.create(
+                model=self.model,
+                messages=[
+                    {"role": "system", "content": "You are an expert Compliance & Regulatory Knowledge Graph AI extractor."},
+                    {"role": "user", "content": prompt}
+                ],
+                response_format={"type": "json_object"},
+                temperature=0.1,
+            )
+
+        response = call_gemini_with_fallback(_call_completions)
         content = response.choices[0].message.content
         data = json.loads(content or "{}")
 

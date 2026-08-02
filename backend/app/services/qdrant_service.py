@@ -78,17 +78,21 @@ class QdrantService:
             logger.error(f"Error ensuring Qdrant collection: {e}")
 
     def generate_embedding(self, text: str) -> List[float]:
-        if settings.OPENAI_API_KEY:
+        has_keys = (
+            settings.OPENAI_API_KEY or
+            settings.GEMINI_API_KEY_1 or
+            settings.GEMINI_API_KEY_2 or
+            settings.GEMINI_API_KEY_3
+        )
+        if has_keys:
             try:
-                import openai
-                client = openai.OpenAI(
-                    api_key=settings.OPENAI_API_KEY,
-                    base_url=settings.OPENAI_BASE_URL or None
-                )
-                resp = client.embeddings.create(input=text, model=settings.EMBEDDING_MODEL)
-                return resp.data[0].embedding
+                from app.services.llm_service import call_gemini_with_fallback
+                def _call_embeddings(client):
+                    resp = client.embeddings.create(input=text, model=settings.EMBEDDING_MODEL)
+                    return resp.data[0].embedding
+                return call_gemini_with_fallback(_call_embeddings)
             except Exception as e:
-                logger.warning(f"OpenAI embedding generation failed ({e}). Using deterministic fallback embedding.")
+                logger.warning(f"Embedding generation failed ({e}). Using deterministic fallback embedding.")
 
         return self._generate_fallback_embedding(text)
 
